@@ -1,0 +1,25 @@
+job('auto-deploy-release') {
+    description('Deploys code from release branch or tagged commits')
+
+    scm {
+        git {
+            remote {
+                url(https://github.com/B-N-keerthi/cloudwavetechnologies-.git)
+                credentials('git-creds-id')
+            }
+            branches('release-', 'master-', 'refs/tags/dev-*')
+        }
+    }
+
+    triggers {
+        scm('H/5 * * * *') // Poll every 5 minutes
+    }
+
+    steps {
+        shell('./deploy.sh ${GIT_BRANCH}')
+    }
+
+    publishers {
+        mailer('dev-team@example.com', false, true)
+    }
+}
